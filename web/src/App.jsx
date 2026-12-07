@@ -14,7 +14,7 @@ const Account = lazy(() => import('./pages/Account.jsx'));
 const Info = lazy(() => import('./pages/Info.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 
-function ScrollTop() { const { pathname } = useLocation(); useEffect(() => window.scrollTo(0, 0), [pathname]); return null; }
+function ScrollTop() { const { pathname } = useLocation(); useEffect(() => { window.scrollTo(0, 0); }, [pathname]); return null; }
 
 export default function App() {
   return (
