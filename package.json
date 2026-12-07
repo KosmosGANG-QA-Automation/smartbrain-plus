@@ -1,0 +1,12 @@
+{
+  "name": "smartbrain-plus",
+  "private": true,
+  "type": "module",
+  "workspaces": ["web", "server"],
+  "scripts": {
+    "dev": "concurrently -n web,api -c cyan,magenta \"npm run dev -w web\" \"npm run dev -w server\"",
+    "build": "npm run build -w web",
+    "storage": "node tools/build-storage.mjs"
+  },
+  "devDependencies": { "concurrently": "^9.0.0" }
+}
