@@ -6,15 +6,11 @@ import ProductCard from '../components/ProductCard.jsx';
 import Reveal from '../components/Reveal.jsx';
 import Reviews from '../components/Reviews.jsx';
 import Faq from '../components/Faq.jsx';
+import SectionCard from '../components/SectionCard.jsx';
+import { SECTIONS } from '../data/sections.js';
 import { Ico } from '../components/coverArt.jsx';
-import catProgramming from '../assets/icons/cat-programming.jpg';
-import catDesign from '../assets/icons/cat-design.jpg';
-import catCyber from '../assets/icons/cat-cybersecurity.jpg';
 import catPdf from '../assets/icons/cat-pdf.jpg';
 
-const catImages = { programming: catProgramming, design: catDesign, cybersecurity: catCyber };
-const TOPICS = { programming: ['C#', 'C++', 'Python', 'Java', 'Swift', 'Kotlin'], design: ['UI/UX', 'Figma', 'Web Design', 'System Design', 'Prompt Engineering'], cybersecurity: ['Ethical Hacking', 'SOC', 'Threat Hunting', 'Defense in Depth', 'CISO'] };
-const catHue = { programming: 265, design: 330, cybersecurity: 160 };
 
 export default function Home() {
   const { t, lang } = useI18n();
@@ -46,18 +42,7 @@ export default function Home() {
 
       <section className="container-x mt-8">
         <Reveal className="mb-8 text-center"><h2 className="font-display text-3xl font-extrabold">{t('home.cats')}</h2><p className="mt-2 text-muted">{t('home.catsSub')}</p></Reveal>
-        <div className="grid gap-4 md:grid-cols-3">
-          {catalog.categories.map((c, i) => (
-            <Reveal key={c.id} delay={i * .06}>
-              <Link to={`/catalog?cat=${c.id}`} className="card group relative block h-full overflow-hidden p-6 transition-transform hover:-translate-y-1">
-                <img src={catImages[c.id]} alt="" loading="lazy" className="mb-5 h-24 w-24 rounded-2xl object-cover ring-1 ring-line" />
-                <h3 className="font-display text-xl font-bold">{c[lang]}</h3>
-                <p className="mt-2 text-sm text-muted">{lang === 'ru' ? c.ruDesc : c.enDesc}</p>
-                <div className="mt-4 flex flex-wrap gap-1.5">{TOPICS[c.id].map(x => <span key={x} className="rounded-full border border-line bg-bg2 px-2.5 py-1 text-xs font-medium text-muted">{x}</span>)}</div><div className="mt-4 text-xs font-semibold text-muted">{catalog.products.filter(p => p.category === c.id).length} {t('cat.count')}</div><span className="mt-3 inline-block text-sm font-semibold text-accent">{t('home.explore')} <span className="inline-block transition-transform group-hover:translate-x-1">→</span></span>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{SECTIONS.map((s, i) => <Reveal key={s.id} delay={(i % 3) * .05}><SectionCard s={s} /></Reveal>)}</div>
       </section>
 
       <section className="container-x mt-24">

@@ -12,8 +12,8 @@
    "id": "design",
    "ru": "Дизайн и архитектура",
    "en": "Design & Architecture",
-   "ruDesc": "UI/UX, веб-дизайн, проектирование систем и prompt engineering.",
-   "enDesc": "UI/UX, web design, system design and prompt engineering."
+   "ruDesc": "UI/UX, веб-дизайн и проектирование программного обеспечения.",
+   "enDesc": "UI/UX, web design and software design."
   },
   {
    "id": "cybersecurity",
@@ -21,6 +21,20 @@
    "en": "Cybersecurity",
    "ruDesc": "Этичный хакинг, SOC, защита предприятий и threat hunting.",
    "enDesc": "Ethical hacking, SOC, enterprise defense and threat hunting."
+  },
+  {
+   "id": "systems",
+   "ru": "Системное проектирование",
+   "en": "System Design",
+   "ruDesc": "Архитектура масштабируемых систем, базы данных и подготовка к собеседованиям.",
+   "enDesc": "Scalable architecture, databases and interview preparation."
+  },
+  {
+   "id": "ai",
+   "ru": "Искусственный интеллект",
+   "en": "Artificial Intelligence",
+   "ruDesc": "Промпт-инжиниринг и работа с языковыми моделями: от основ до ИИ-приложений.",
+   "enDesc": "Prompt engineering and working with language models: from basics to AI apps."
   }
  ],
  "products": [
@@ -366,7 +380,7 @@
   {
    "id": "system-design-interview",
    "type": "single",
-   "category": "design",
+   "category": "systems",
    "year": 2023,
    "usd": 99,
    "priceRub": 8990,
@@ -468,7 +482,7 @@
   {
    "id": "prompt-engineering",
    "type": "single",
-   "category": "design",
+   "category": "ai",
    "year": 2025,
    "usd": 169,
    "priceRub": 14990,

@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import catalog from '../data/catalog.json';
 import { useI18n } from '../lib/i18n.jsx';
 import ProductCard from '../components/ProductCard.jsx';
@@ -14,11 +14,13 @@ export default function Catalog() {
     if (sort === 'asc') r = [...r].sort((a, b) => a.priceRub - b.priceRub); if (sort === 'desc') r = [...r].sort((a, b) => b.priceRub - a.priceRub);
     return r;
   }, [cat, type, sort, q]);
+  const section = catalog.categories.find(c => c.id === cat);
   const Chip = ({ active, onClick, children }) => <button className="chip" aria-pressed={active} onClick={onClick}>{children}</button>;
   return (
     <div className="container-x py-10 sm:py-14">
-      <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{t('cat.title')}</h1>
-      <p className="mt-2 text-muted">{t('cat.sub')}</p>
+      <Link to="/courses" className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">← {t('hub.back')}</Link>
+      <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{section ? section[lang] : type === 'pack' ? t('cat.type.pack') : t('cat.title')}</h1>
+      <p className="mt-2 text-muted">{section ? (lang === 'ru' ? section.ruDesc : section.enDesc) : t('cat.sub')}</p>
       <div className="card mt-8 space-y-4 p-4">
         <div className="flex flex-col gap-3 sm:flex-row">
           <input className="input sm:max-w-sm" type="search" placeholder={t('cat.search')} value={q} onChange={e => set('q', e.target.value, '')} aria-label={t('cat.search')} />

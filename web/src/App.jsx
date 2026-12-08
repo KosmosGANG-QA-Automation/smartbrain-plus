@@ -4,6 +4,7 @@ import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
 
+const Hub = lazy(() => import('./pages/Hub.jsx'));
 const Catalog = lazy(() => import('./pages/Catalog.jsx'));
 const Product = lazy(() => import('./pages/Product.jsx'));
 const Cart = lazy(() => import('./pages/Cart.jsx'));
@@ -25,6 +26,7 @@ export default function App() {
         <Suspense fallback={<div className="container-x py-24 text-center text-muted">…</div>}>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/courses" element={<Hub />} />
             <Route path="/catalog" element={<Catalog />} />
             <Route path="/course/:id" element={<Product />} />
             <Route path="/cart" element={<Cart />} />

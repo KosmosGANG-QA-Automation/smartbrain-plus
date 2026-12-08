@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useI18n } from '../lib/i18n.jsx';
 import { useTheme } from '../lib/theme.jsx';
 import { useCart } from '../lib/cart.jsx';
@@ -14,8 +14,8 @@ export const Logo = () => (
 const Icon = ({ d }) => <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
 
 export default function Header() {
-  const { t, lang, toggleLang } = useI18n(); const { dark, toggle } = useTheme(); const { count } = useCart(); const { user } = useAuth(); const [open, setOpen] = useState(false);
-  const links = [['/', t('nav.home')], ['/catalog', t('nav.catalog')], ['/faq', t('nav.faq')], ['/contact', t('nav.contact')]];
+  const { t, lang, toggleLang } = useI18n(); const { dark, toggle } = useTheme(); const { count } = useCart(); const { user } = useAuth(); const [open, setOpen] = useState(false); const { pathname } = useLocation(); const inCourses = /^\/(catalog|course\/)/.test(pathname);
+  const links = [['/', t('nav.home')], ['/courses', t('nav.catalog')], ['/faq', t('nav.faq')], ['/contact', t('nav.contact')]];
   const cls = ({ isActive }) => `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isActive ? 'text-accent' : 'text-muted hover:text-fg'}`;
   const ib = 'grid h-10 w-10 place-items-center rounded-xl border border-line bg-card transition-colors hover:border-accent';
   return (
@@ -23,7 +23,7 @@ export default function Header() {
       <div className="container-x flex h-16 items-center justify-between gap-3">
         <Link to="/" aria-label="Умный мозг Плюс"><Logo /></Link>
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
-          {links.map(([to, l]) => <NavLink key={to} to={to} end={to === '/'} className={cls}>{l}</NavLink>)}
+          {links.map(([to, l]) => <NavLink key={to} to={to} end={to === '/'} className={o => cls({ isActive: o.isActive || (to === '/courses' && inCourses) })}>{l}</NavLink>)}
         </nav>
         <div className="flex items-center gap-2">
           <button className="hidden h-10 items-center rounded-xl border border-line bg-card px-3 text-sm font-semibold hover:border-accent sm:flex" onClick={toggleLang} aria-label={t('nav.lang')} title={t('nav.lang')}>{lang === 'ru' ? 'RU' : 'EN'}</button>
