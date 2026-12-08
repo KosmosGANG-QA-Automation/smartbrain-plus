@@ -6,6 +6,7 @@ import { useCart } from '../lib/cart.jsx';
 import Cover from '../components/Cover.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import NotFound from './NotFound.jsx';
+import { Ico } from '../components/coverArt.jsx';
 
 export default function Product() {
   const { id } = useParams(); const { t, L, lang, money } = useI18n(); const cart = useCart(); const nav = useNavigate();
@@ -27,7 +28,7 @@ export default function Product() {
               <button className="btn btn-primary" onClick={buyNow}>{t('p.buy')}</button>
               <button className="btn btn-ghost" onClick={() => cart.add(p.id)} disabled={inCart}>{inCart ? '✓ ' + t('p.inCart') : t('p.add')}</button>
             </div>
-            {p.type === 'pack' && <p className="mt-4 rounded-xl bg-accent/10 p-3 text-xs text-accent">🎁 {t('p.giftNote')}</p>}
+            {p.type === 'pack' && <p className="mt-4 rounded-xl bg-accent/10 p-3 text-xs text-accent"><Ico name="gift" className="mr-1.5 inline h-4 w-4 -translate-y-px" />{t('p.giftNote')}</p>}
           </div>
         </div>
         <div>

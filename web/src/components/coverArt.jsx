@@ -48,3 +48,16 @@ export function WinBody({ art }) {
     default: return null;
   }
 }
+
+// Дополнительные иконки интерфейса (вместо эмодзи)
+Object.assign(LINE_ICONS, {
+  file: S(<><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></>),
+  bolt: S(<path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H13z" />),
+  receipt: S(<><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" /><path d="M9 8h6M9 12h6" /></>),
+  infinity: S(<path d="M12 12c-1.6-2.4-3-3.5-4.7-3.5a3.5 3.5 0 0 0 0 7c1.7 0 3.1-1.100 4.700-3.500zm0 0c1.600 2.400 3 3.500 4.700 3.500a3.500 3.500 0 0 0 0-7c-1.700 0-3.100 1.100-4.700 3.500z" />),
+  gift: S(<><rect x="3.5" y="8.5" width="17" height="4" rx="1" /><path d="M5 12.5V20h14v-7.500M12 8.500V20" /><path d="M12 8.500C10.500 8.500 8 8 8 6s2.500-2.500 4 2.500zm0 0c1.500 0 4-.500 4-2.500s-2.500-2.500-4 2.500z" /></>),
+  alert: S(<><path d="M12 3.500 2.500 20h19z" /><path d="M12 10v4.500M12 17.500h.01" /></>),
+  code: S(<><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" /></>),
+  pencil: S(<><path d="m4 20 1-4L16 5l3 3L8 19z" /></>),
+});
+export const Ico = ({ name, className = 'h-5 w-5' }) => { const I = LINE_ICONS[name]; return I ? <I className={className} /> : null; };

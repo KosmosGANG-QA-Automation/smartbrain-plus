@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useI18n } from '../lib/i18n.jsx';
 import { api, downloadUrl } from '../lib/api.js';
+import { Ico } from '../components/coverArt.jsx';
 
 export default function Order() {
   const { id } = useParams(); const [sp] = useSearchParams(); const key = sp.get('key') || '';
@@ -21,7 +22,7 @@ export default function Order() {
       ) : (<>
         <div className="text-center"><div className="mx-auto mb-4 grid h-16 w-16 place-items-center rounded-full bg-accent2/15 text-3xl text-accent2">✔</div>
           <h1 className="font-display text-3xl font-extrabold">{t('ord.paid')}</h1><p className="mt-2 text-muted">{t('ord.paidSub')} <b>{o.email}</b></p></div>
-        {o.bonusPromo && <div className="card mt-8 border-accent bg-accent/5 p-5 text-center"><p className="text-sm">🎁 {t('ord.gift')} {o.bonusPromo.percent}%</p><p className="mt-2 select-all font-display text-2xl font-extrabold tracking-wider text-accent">{o.bonusPromo.code}</p><p className="mt-1 text-xs text-muted">{t('ord.giftExp')} {new Date(o.bonusPromo.expires_at).toLocaleDateString(lang === 'ru' ? 'ru-RU' : 'en-US')}</p></div>}
+        {o.bonusPromo && <div className="card mt-8 border-accent bg-accent/5 p-5 text-center"><p className="text-sm"><Ico name="gift" className="mr-1.5 inline h-5 w-5 -translate-y-0.5" />{t('ord.gift')} {o.bonusPromo.percent}%</p><p className="mt-2 select-all font-display text-2xl font-extrabold tracking-wider text-accent">{o.bonusPromo.code}</p><p className="mt-1 text-xs text-muted">{t('ord.giftExp')} {new Date(o.bonusPromo.expires_at).toLocaleDateString(lang === 'ru' ? 'ru-RU' : 'en-US')}</p></div>}
         <ul className="card mt-8 divide-y divide-line">
           {o.files.map(f => (
             <li key={f.token} className="flex items-center justify-between gap-3 p-4">
@@ -31,7 +32,7 @@ export default function Order() {
                 : <span className="rounded-full bg-line px-3 py-1.5 text-xs font-semibold text-muted">{t('ord.used')}</span>}
             </li>))}
         </ul>
-        <p className="mt-5 rounded-xl bg-amber-400/15 p-4 text-sm text-amber-700 dark:text-amber-200">⚠ {t('ord.warn')}</p>
+        <p className="mt-5 rounded-xl bg-amber-400/15 p-4 text-sm text-amber-700 dark:text-amber-200"><Ico name="alert" className="mr-2 inline h-5 w-5 -translate-y-0.5" />{t('ord.warn')}</p>
         <div className="mt-6 text-center text-sm text-muted">{t('cart.total')}: {money(o.total)}</div>
       </>)}
     </div>

@@ -6,8 +6,9 @@ import ProductCard from '../components/ProductCard.jsx';
 import Reveal from '../components/Reveal.jsx';
 import Reviews from '../components/Reviews.jsx';
 import Faq from '../components/Faq.jsx';
+import { Ico } from '../components/coverArt.jsx';
 
-const catIcons = { programming: '</>', design: '✦', cybersecurity: '⛨' };
+const catIcons = { programming: 'code', design: 'pen', cybersecurity: 'shield' };
 const TOPICS = { programming: ['C#', 'C++', 'Python', 'Java', 'Swift', 'Kotlin'], design: ['UI/UX', 'Figma', 'Web Design', 'System Design', 'Prompt Engineering'], cybersecurity: ['Ethical Hacking', 'SOC', 'Threat Hunting', 'Defense in Depth', 'CISO'] };
 const catHue = { programming: 265, design: 330, cybersecurity: 160 };
 
@@ -45,7 +46,7 @@ export default function Home() {
           {catalog.categories.map((c, i) => (
             <Reveal key={c.id} delay={i * .06}>
               <Link to={`/catalog?cat=${c.id}`} className="card group relative block h-full overflow-hidden p-6 transition-transform hover:-translate-y-1">
-                <div className="mb-5 grid h-12 w-12 place-items-center rounded-2xl font-display text-lg font-extrabold text-white" style={{ background: `linear-gradient(135deg, hsl(${catHue[c.id]} 80% 55%), hsl(${catHue[c.id] + 50} 75% 40%))` }}>{catIcons[c.id]}</div>
+                <div className="mb-5 grid h-12 w-12 place-items-center rounded-2xl font-display text-lg font-extrabold text-white" style={{ background: `linear-gradient(135deg, hsl(${catHue[c.id]} 80% 55%), hsl(${catHue[c.id] + 50} 75% 40%))` }}><Ico name={catIcons[c.id]} className="h-6 w-6" /></div>
                 <h3 className="font-display text-xl font-bold">{c[lang]}</h3>
                 <p className="mt-2 text-sm text-muted">{lang === 'ru' ? c.ruDesc : c.enDesc}</p>
                 <div className="mt-4 flex flex-wrap gap-1.5">{TOPICS[c.id].map(x => <span key={x} className="rounded-full border border-line bg-bg2 px-2.5 py-1 text-xs font-medium text-muted">{x}</span>)}</div><div className="mt-4 text-xs font-semibold text-muted">{catalog.products.filter(p => p.category === c.id).length} {t('cat.count')}</div><span className="mt-3 inline-block text-sm font-semibold text-accent">{t('home.explore')} <span className="inline-block transition-transform group-hover:translate-x-1">→</span></span>
@@ -100,14 +101,14 @@ export default function Home() {
       <section className="container-x mt-24">
         <h2 className="mb-8 text-center font-display text-3xl font-extrabold">{t('get.title')}</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[['📄', 1], ['⚡', 2], ['🧾', 3], ['♾️', 4]].map(([e, n]) => <Reveal key={n} delay={n * .04} className="card p-5"><div className="mb-3 grid h-11 w-11 place-items-center rounded-xl bg-accent/10 text-xl">{e}</div><h3 className="font-display font-bold">{t(`get.${n}t`)}</h3><p className="mt-2 text-sm text-muted">{t(`get.${n}d`)}</p></Reveal>)}
+          {[['file', 1], ['bolt', 2], ['receipt', 3], ['infinity', 4]].map(([e, n]) => <Reveal key={n} delay={n * .04} className="card p-5"><div className="mb-3 grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-accent to-accent2 text-accent-fg shadow-lg shadow-accent/25"><Ico name={e} className="h-6 w-6" /></div><h3 className="font-display font-bold">{t(`get.${n}t`)}</h3><p className="mt-2 text-sm text-muted">{t(`get.${n}d`)}</p></Reveal>)}
         </div>
       </section>
 
       <section className="container-x mt-24">
         <Reveal className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-accent to-accent2 p-8 text-center text-accent-fg sm:p-12">
           <div aria-hidden className="pointer-events-none absolute -left-10 -top-10 h-48 w-48 rounded-full bg-white/20 blur-3xl" />
-          <h2 className="relative mx-auto max-w-2xl font-display text-2xl font-extrabold sm:text-4xl">🎁 {t('cta.title')}</h2>
+          <h2 className="relative mx-auto max-w-2xl font-display text-2xl font-extrabold sm:text-4xl"><Ico name="gift" className="mr-2 inline h-8 w-8 -translate-y-0.5" />{t('cta.title')}</h2>
           <p className="relative mx-auto mt-3 max-w-xl opacity-90">{t('cta.sub')}</p>
           <Link to="/catalog?type=pack" className="btn relative mt-7 bg-white !text-slate-900 shadow-xl">{t('cta.btn')} →</Link>
         </Reveal>

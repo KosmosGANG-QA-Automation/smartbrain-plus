@@ -4,6 +4,7 @@ import { useI18n } from '../lib/i18n.jsx';
 import { useCart } from '../lib/cart.jsx';
 import { api } from '../lib/api.js';
 import { useAuth } from '../lib/auth.jsx';
+import { Ico } from '../components/coverArt.jsx';
 
 export default function Checkout() {
   const { t, money } = useI18n(); const cart = useCart();
@@ -52,7 +53,7 @@ export default function Checkout() {
           {promo && <div className="flex justify-between text-sm text-accent2"><span>{t('co.discount')}</span><span>−{money(promo.discount)}</span></div>}
           <div className="flex items-center justify-between border-t border-line pt-3 text-lg font-bold"><span>{t('cart.total')}</span><span className="font-display text-2xl">{money(total)}</span></div>
           <button className="btn btn-primary w-full" disabled={busy || !consent}>{busy ? t('co.paying') : t('co.pay')}</button>
-          <p className="text-xs text-muted">🔒 {t('co.secure')}</p>
+          <p className="text-xs text-muted"><Ico name="lock" className="mr-1 inline h-4 w-4 -translate-y-px" />{t('co.secure')}</p>
         </aside>
       </form>
     </div>
