@@ -15,7 +15,7 @@ export default function Home() {
   const { t, lang } = useI18n();
   const packList = catalog.products.filter(p => p.type === 'pack');
   const books = Object.values(packs).flat().length + catalog.products.filter(p => p.type === 'single').length;
-  const stats = [[catalog.products.length, t('stats.courses')], [books, t('stats.books')], ['СБП', t('stats.pay')], ['0 сек', t('stats.instant')]];
+  const stats = [[catalog.products.length, t('stats.courses')], [books, t('stats.books')], ['СБП', t('stats.pay')], ['24/7', t('stats.instant')]];
   return (
     <>
       <section className="relative overflow-hidden">
