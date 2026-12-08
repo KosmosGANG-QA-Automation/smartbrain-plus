@@ -3,14 +3,15 @@ import { Link, Navigate } from 'react-router-dom';
 import { useI18n } from '../lib/i18n.jsx';
 import { useCart } from '../lib/cart.jsx';
 import { api } from '../lib/api.js';
+import { useAuth } from '../lib/auth.jsx';
 
 export default function Checkout() {
   const { t, money } = useI18n(); const cart = useCart();
   const [email, setEmail] = useState(() => localStorage.getItem('email') || '');
   const [code, setCode] = useState(''); const [promo, setPromo] = useState(null);
   const [consent, setConsent] = useState(false); const [busy, setBusy] = useState(false); const [err, setErr] = useState('');
-  const [me, setMe] = useState(null);
-  useEffect(() => { api('/api/me').then(r => { if (r.email) { setMe(r.email); setEmail(r.email); } }).catch(() => {}); }, []);
+  const { user } = useAuth(); const me = user?.email;
+  useEffect(() => { if (me) setEmail(me); }, [me]);
   if (!cart.count) return <Navigate to="/cart" replace />;
   const total = promo ? promo.total : cart.total;
 
