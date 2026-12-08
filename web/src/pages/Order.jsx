@@ -3,7 +3,6 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useI18n } from '../lib/i18n.jsx';
 import { api, downloadUrl } from '../lib/api.js';
 
-const mb = n => (n / 1048576).toFixed(1).replace('.', ',') + ' МБ';
 export default function Order() {
   const { id } = useParams(); const [sp] = useSearchParams(); const key = sp.get('key') || '';
   const { t, money, lang } = useI18n(); const [o, setO] = useState(null); const [err, setErr] = useState('');
@@ -26,7 +25,7 @@ export default function Order() {
         <ul className="card mt-8 divide-y divide-line">
           {o.files.map(f => (
             <li key={f.token} className="flex items-center justify-between gap-3 p-4">
-              <div className="min-w-0"><div className="truncate font-semibold">{f.title}</div><div className="text-xs text-muted">PDF · {mb(f.size)}</div></div>
+              <div className="min-w-0"><div className="truncate font-semibold">{f.title}</div><div className="text-xs text-muted">PDF</div></div>
               {f.state === 'ready'
                 ? <a className="btn btn-primary !py-2 text-sm" href={downloadUrl(f.token)} onClick={afterClick}>{t('ord.download')} ↓</a>
                 : <span className="rounded-full bg-line px-3 py-1.5 text-xs font-semibold text-muted">{t('ord.used')}</span>}

@@ -6,7 +6,7 @@ import { useCart } from '../lib/cart.jsx';
 
 export const Logo = () => (
   <span className="flex items-center gap-2.5 font-display text-lg font-extrabold tracking-tight">
-    <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width="32" height="32" className="rounded-xl" />
+    <img src={`${import.meta.env.BASE_URL}logo.png`} alt="" width="36" height="36" className="h-9 w-9 object-contain" />
     <span>Умный мозг <span className="gradient-text">Плюс</span></span>
   </span>
 );

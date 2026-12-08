@@ -1,154 +1,119 @@
 {
  "cpp-master-pack": [
   {
-   "title": "C++ Essentials For Dummies",
-   "size": 2187704
+   "title": "C++ Essentials For Dummies"
   },
   {
-   "title": "C++ for Game Development",
-   "size": 666705
+   "title": "C++ for Game Development"
   },
   {
-   "title": "C++ How to Program",
-   "size": 6756932
+   "title": "C++ How to Program"
   },
   {
-   "title": "Hands-On Machine Learning with C++",
-   "size": 28292044
+   "title": "Hands-On Machine Learning with C++"
   },
   {
-   "title": "Programming Principles and Practice Using C++",
-   "size": 37780633
+   "title": "Programming Principles and Practice Using C++"
   },
   {
-   "title": "ROS 2 from Scratch",
-   "size": 8239485
+   "title": "ROS 2 from Scratch"
   }
  ],
  "csharp-master-pack": [
   {
-   "title": "Applications of Synthetic High Dimensional Data",
-   "size": 13411214
+   "title": "Applications of Synthetic High Dimensional Data"
   },
   {
-   "title": "Building Modern SaaS Applications with C# and .NET",
-   "size": 2827161
+   "title": "Building Modern SaaS Applications with C# and .NET"
   },
   {
-   "title": "C# Mastery",
-   "size": 1226941
+   "title": "C# Mastery"
   },
   {
-   "title": "High Performance Enterprise Apps using C# 10 and .NET 6",
-   "size": 7493071
+   "title": "High Performance Enterprise Apps using C# 10 and .NET 6"
   },
   {
-   "title": "Learn C# .NET from Scratch",
-   "size": 752004
+   "title": "Learn C# .NET from Scratch"
   },
   {
-   "title": "What is Distributed SQL?",
-   "size": 2766192
+   "title": "What is Distributed SQL?"
   }
  ],
  "swift-master-pack": [
   {
-   "title": "iOS 18 Programming for Beginners, 9th Edition",
-   "size": 38914857
+   "title": "iOS 18 Programming for Beginners, 9th Edition"
   },
   {
-   "title": "iOS developer roadmaps",
-   "size": 440132
+   "title": "iOS developer roadmaps"
   },
   {
-   "title": "Swift Programming: The Big Nerd Ranch Guide",
-   "size": 6884000
+   "title": "Swift Programming: The Big Nerd Ranch Guide"
   }
  ],
  "python-master-pack": [
   {
-   "title": "Mastering Python Design Patterns, 3rd Edition",
-   "size": 15988461
+   "title": "Mastering Python Design Patterns, 3rd Edition"
   },
   {
-   "title": "Modern Python Cookbook, 3rd Edition",
-   "size": 9147786
+   "title": "Modern Python Cookbook, 3rd Edition"
   },
   {
-   "title": "Outlier Detection in Python",
-   "size": 78575056
+   "title": "Outlier Detection in Python"
   },
   {
-   "title": "Python Crash Course, 3rd Edition",
-   "size": 7114397
+   "title": "Python Crash Course, 3rd Edition"
   },
   {
-   "title": "Python Real-World Projects",
-   "size": 7400780
+   "title": "Python Real-World Projects"
   },
   {
-   "title": "Thinking in Pandas",
-   "size": 2421128
+   "title": "Thinking in Pandas"
   }
  ],
  "java-master-pack": [
   {
-   "title": "Data Structures and Algorithms with Java 100+ Coding Q&A",
-   "size": 1757321
+   "title": "Data Structures and Algorithms with Java 100+ Coding Q&A"
   },
   {
-   "title": "Introduction to Programming in Java An Interdisciplinary Approach, 2nd Edition",
-   "size": 14523810
+   "title": "Introduction to Programming in Java An Interdisciplinary Approach, 2nd Edition"
   },
   {
-   "title": "Java 23 for Absolute Beginners",
-   "size": 28817654
+   "title": "Java 23 for Absolute Beginners"
   },
   {
-   "title": "Java Software Solutions, Foundations of Program Design, 10th Edition",
-   "size": 169519837
+   "title": "Java Software Solutions, Foundations of Program Design, 10th Edition"
   },
   {
-   "title": "Java to Kotlin A Refactoring Guidebook",
-   "size": 8136087
+   "title": "Java to Kotlin A Refactoring Guidebook"
   },
   {
-   "title": "Mastering Java Persistence API",
-   "size": 3662924
+   "title": "Mastering Java Persistence API"
   },
   {
-   "title": "Mastering Spring AI The Java Developer's Guide for Large Language Models and Generative AI",
-   "size": 7523691
+   "title": "Mastering Spring AI The Java Developer's Guide for Large Language Models and Generative AI"
   },
   {
-   "title": "Patterns for Beginning Programmers With Examples in Java",
-   "size": 1485670
+   "title": "Patterns for Beginning Programmers With Examples in Java"
   },
   {
-   "title": "Quarkus in Action",
-   "size": 8813525
+   "title": "Quarkus in Action"
   },
   {
-   "title": "Ultimate Java for Data Analytics and Machine Learning",
-   "size": 10174101
+   "title": "Ultimate Java for Data Analytics and Machine Learning"
   }
  ],
  "kotlin-master-pack": [
   {
-   "title": "Android developer roadmaps",
-   "size": 199527
+   "title": "Android developer roadmaps"
   },
   {
-   "title": "Kotlin Design Patterns and Best Practices, 3rd Edition",
-   "size": 8786156
+   "title": "Kotlin Design Patterns and Best Practices, 3rd Edition"
   },
   {
-   "title": "The Ultimate Beginner's Guide to Learn kotlin Programming Step by Step",
-   "size": 531424
+   "title": "The Ultimate Beginner's Guide to Learn kotlin Programming Step by Step"
   },
   {
-   "title": "Thriving in Android Development Using Kotlin",
-   "size": 28913258
+   "title": "Thriving in Android Development Using Kotlin"
   }
  ]
 }

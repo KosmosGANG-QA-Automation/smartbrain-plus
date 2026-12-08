@@ -7,7 +7,6 @@ import Cover from '../components/Cover.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import NotFound from './NotFound.jsx';
 
-const mb = n => (n / 1048576).toFixed(1).replace('.', ',') + ' МБ';
 export default function Product() {
   const { id } = useParams(); const { t, L, lang, money } = useI18n(); const cart = useCart(); const nav = useNavigate();
   const p = catalog.products.find(x => x.id === id);
@@ -46,7 +45,7 @@ export default function Product() {
           {p.type === 'pack' && <>
             <h2 className="mt-10 font-display text-xl font-bold">{t('p.includes')}</h2>
             <ul className="card mt-4 divide-y divide-line">
-              {packs[p.id].map((b, i) => <li key={b.title} className="flex items-center justify-between gap-3 px-4 py-3 text-sm"><span><span className="mr-3 text-muted">{String(i + 1).padStart(2, '0')}</span>{b.title}</span><span className="shrink-0 text-xs text-muted">PDF · {mb(b.size)}</span></li>)}
+              {packs[p.id].map((b, i) => <li key={b.title} className="flex items-center justify-between gap-3 px-4 py-3 text-sm"><span><span className="mr-3 text-muted">{String(i + 1).padStart(2, '0')}</span>{b.title}</span><span className="shrink-0 text-xs text-muted">PDF</span></li>)}
             </ul>
           </>}
           <h2 className="mt-10 font-display text-xl font-bold">{t('p.audience')}</h2>

@@ -29,5 +29,5 @@ for (const [slug, num] of Object.entries(map)) {
 fs.writeFileSync(path.resolve(import.meta.dirname,'..','server','data','files.json'), JSON.stringify(out,null,1));
 console.log(Object.entries(out).map(([k,v])=>k+': '+v.length).join('\n')); console.log('MB', (total/1048576).toFixed(0));
 // Названия книг в паках для витрины (без путей и токенов)
-const pub = Object.fromEntries(Object.entries(out).filter(([k])=>k.endsWith('-pack')).map(([k,v])=>[k,v.map(x=>({title:x.title,size:x.size}))]));
+const pub = Object.fromEntries(Object.entries(out).filter(([k])=>k.endsWith('-pack')).map(([k,v])=>[k,v.map(x=>({title:x.title}))]));
 fs.writeFileSync(path.resolve(import.meta.dirname,'..','web','src','data','packContents.json'), JSON.stringify(pub,null,1));
