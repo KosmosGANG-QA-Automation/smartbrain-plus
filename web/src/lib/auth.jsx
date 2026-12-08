@@ -1,3 +1,4 @@
+import { useI18n } from './i18n.jsx';
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { api } from './api.js';
 const Ctx = createContext();
@@ -25,15 +26,27 @@ export function AuthProvider({ children }) {
   return <Ctx.Provider value={{ user, serverOk, signIn, signOut }}>{children}</Ctx.Provider>;
 }
 
-// Кнопка «Войти через Google» (Google Identity Services)
+// Кнопка «Войти через Google»: видимая — наша, в стиле сайта; настоящая кнопка Google (GIS) лежит поверх и невидима, но принимает клик
 export function GoogleButton({ lang, onError }) {
-  const ref = useRef(null); const { signIn } = useAuth();
+  const ref = useRef(null); const { signIn } = useAuth(); const { t } = useI18n();
+  const cb = useRef(); cb.current = { signIn, onError };
   useEffect(() => {
     if (!GOOGLE_CLIENT_ID) return;
-    const init = () => { window.google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: r => signIn(r.credential).catch(e => onError?.(e.message)) });
-      window.google.accounts.id.renderButton(ref.current, { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', locale: lang, width: 280 }); };
-    if (window.google?.accounts?.id) { init(); return; }
-    const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.onload = init; document.body.appendChild(s);
-  }, [lang, signIn, onError]);
-  return <div ref={ref} className="flex min-h-[44px] justify-center" />;
+    let dead = false;
+    const init = () => { if (dead) return; window.google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: r => cb.current.signIn(r.credential).catch(e => cb.current.onError?.(e.message)) });
+      ref.current.innerHTML = ''; window.google.accounts.id.renderButton(ref.current, { type: 'standard', size: 'large', text: 'signin_with', locale: lang, width: 300 }); };
+    if (window.google?.accounts?.id) { init(); return () => { dead = true; }; }
+    let s = document.querySelector('script[data-gsi]');
+    if (!s) { s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.dataset.gsi = '1'; document.body.appendChild(s); }
+    s.addEventListener('load', init); return () => { dead = true; s.removeEventListener('load', init); };
+  }, [lang]);
+  return (
+    <div className="group relative mx-auto h-11 w-[300px] max-w-full">
+      <div className="pointer-events-none flex h-full items-center justify-center gap-3 rounded-2xl border border-line bg-card font-semibold transition-all group-hover:border-accent group-hover:shadow-lg group-hover:shadow-accent/10 group-active:scale-[.98]">
+        <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3A12 12 0 1 1 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7A20 20 0 1 0 44 24c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8A12 12 0 0 1 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7A20 20 0 0 0 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A12 12 0 0 1 12.7 28l-6.5 5A20 20 0 0 0 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.700-.4-3.900z"/></svg>
+        {t('co.signin')}
+      </div>
+      <div ref={ref} className="absolute inset-0 overflow-hidden rounded-2xl opacity-[0.01] [&_iframe]:!h-11 [&>div]:!h-11" style={{ colorScheme: 'light' }} />
+    </div>
+  );
 }
