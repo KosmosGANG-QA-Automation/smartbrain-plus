@@ -1,6 +1,7 @@
 import { ICONS } from './icons.jsx';
 import { ART, LINE_ICONS, WinBody } from './coverArt.jsx';
 import packs from '../data/packContents.json';
+import PackArt from './PackArt.jsx';
 
 // Код в «окне редактора» на обложках паков
 const CODE = {
@@ -28,6 +29,7 @@ const dots = ['#ff5f57', '#febc2e', '#28c840'];
 const Chip = ({ children, className = '', style }) => <span style={style} className={`absolute rounded-full bg-white/20 px-2 py-0.5 text-[9px] font-semibold tracking-wide text-white shadow-sm ring-1 ring-white/35 backdrop-blur-sm sm:text-[10px] ${className}`}>{children}</span>;
 
 export default function Cover({ p, className = '' }) {
+  if (p.type === 'pack') return <div className={`relative overflow-hidden isolate bg-[#120f2e] ${className}`} aria-hidden="true"><PackArt /></div>;
   const h = p.hue; const n = packs[p.id]?.length; const art = ART[p.id]; const tags = TAGS[p.id] || [];
   const Icon = p.icon ? ICONS[p.icon] : art ? LINE_ICONS[art.icon] : null;
   const filled = !!p.icon;
