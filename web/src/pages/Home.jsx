@@ -8,6 +8,7 @@ import Reviews from '../components/Reviews.jsx';
 import Faq from '../components/Faq.jsx';
 
 const catIcons = { programming: '</>', design: '✦', cybersecurity: '⛨' };
+const TOPICS = { programming: ['C#', 'C++', 'Python', 'Java', 'Swift', 'Kotlin'], design: ['UI/UX', 'Figma', 'Web Design', 'System Design', 'Prompt Engineering'], cybersecurity: ['Ethical Hacking', 'SOC', 'Threat Hunting', 'Defense in Depth', 'CISO'] };
 const catHue = { programming: 265, design: 330, cybersecurity: 160 };
 
 export default function Home() {
@@ -47,7 +48,7 @@ export default function Home() {
                 <div className="mb-5 grid h-12 w-12 place-items-center rounded-2xl font-display text-lg font-extrabold text-white" style={{ background: `linear-gradient(135deg, hsl(${catHue[c.id]} 80% 55%), hsl(${catHue[c.id] + 50} 75% 40%))` }}>{catIcons[c.id]}</div>
                 <h3 className="font-display text-xl font-bold">{c[lang]}</h3>
                 <p className="mt-2 text-sm text-muted">{lang === 'ru' ? c.ruDesc : c.enDesc}</p>
-                <span className="mt-5 inline-block text-sm font-semibold text-accent">{t('home.explore')} <span className="inline-block transition-transform group-hover:translate-x-1">→</span></span>
+                <div className="mt-4 flex flex-wrap gap-1.5">{TOPICS[c.id].map(x => <span key={x} className="rounded-full border border-line bg-bg2 px-2.5 py-1 text-xs font-medium text-muted">{x}</span>)}</div><div className="mt-4 text-xs font-semibold text-muted">{catalog.products.filter(p => p.category === c.id).length} {t('cat.count')}</div><span className="mt-3 inline-block text-sm font-semibold text-accent">{t('home.explore')} <span className="inline-block transition-transform group-hover:translate-x-1">→</span></span>
               </Link>
             </Reveal>
           ))}
@@ -64,13 +65,24 @@ export default function Home() {
         </div>
       </section>
 
+      
+      <section className="container-x mt-24">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+          <div><h2 className="font-display text-3xl font-extrabold">{t('home.singles')}</h2><p className="mt-2 text-muted">{t('home.singlesSub')}</p></div>
+          <Link to="/catalog?type=single" className="btn btn-ghost">{t('home.all')} →</Link>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {catalog.products.filter(p => p.type === 'single').slice(0, 8).map((p, i) => <Reveal key={p.id} delay={(i % 4) * .05}><ProductCard p={p} /></Reveal>)}
+        </div>
+      </section>
+
       <section id="how" className="container-x mt-24 scroll-mt-24">
         <h2 className="mb-8 text-center font-display text-3xl font-extrabold">{t('home.how')}</h2>
         <div className="grid gap-4 md:grid-cols-3">
           {[1, 2, 3].map(n => (
-            <Reveal key={n} delay={n * .05} className="card relative p-6">
-              <span className="font-display text-5xl font-extrabold text-accent/20">0{n}</span>
-              <h3 className="mt-2 font-display text-lg font-bold">{t(`how.${n}t`)}</h3>
+            <Reveal key={n} delay={n * .05} className="card relative overflow-hidden p-6"><div aria-hidden className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-accent/10 blur-2xl" />
+              <span className="inline-grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-accent to-accent2 font-display text-2xl font-extrabold text-accent-fg shadow-lg shadow-accent/30">0{n}</span>
+              <h3 className="mt-4 font-display text-lg font-bold">{t(`how.${n}t`)}</h3>
               <p className="mt-2 text-sm text-muted">{t(`how.${n}d`)}</p>
             </Reveal>
           ))}
@@ -82,6 +94,23 @@ export default function Home() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[1, 2, 3, 4].map(n => <Reveal key={n} delay={n * .04} className="card p-5"><h3 className="font-display font-bold">{t(`why.${n}t`)}</h3><p className="mt-2 text-sm text-muted">{t(`why.${n}d`)}</p></Reveal>)}
         </div>
+      </section>
+
+
+      <section className="container-x mt-24">
+        <h2 className="mb-8 text-center font-display text-3xl font-extrabold">{t('get.title')}</h2>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[['📄', 1], ['⚡', 2], ['🧾', 3], ['♾️', 4]].map(([e, n]) => <Reveal key={n} delay={n * .04} className="card p-5"><div className="mb-3 grid h-11 w-11 place-items-center rounded-xl bg-accent/10 text-xl">{e}</div><h3 className="font-display font-bold">{t(`get.${n}t`)}</h3><p className="mt-2 text-sm text-muted">{t(`get.${n}d`)}</p></Reveal>)}
+        </div>
+      </section>
+
+      <section className="container-x mt-24">
+        <Reveal className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-accent to-accent2 p-8 text-center text-accent-fg sm:p-12">
+          <div aria-hidden className="pointer-events-none absolute -left-10 -top-10 h-48 w-48 rounded-full bg-white/20 blur-3xl" />
+          <h2 className="relative mx-auto max-w-2xl font-display text-2xl font-extrabold sm:text-4xl">🎁 {t('cta.title')}</h2>
+          <p className="relative mx-auto mt-3 max-w-xl opacity-90">{t('cta.sub')}</p>
+          <Link to="/catalog?type=pack" className="btn relative mt-7 bg-white !text-slate-900 shadow-xl">{t('cta.btn')} →</Link>
+        </Reveal>
       </section>
 
       <Reviews />

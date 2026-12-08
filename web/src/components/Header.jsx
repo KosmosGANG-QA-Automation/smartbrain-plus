@@ -26,7 +26,7 @@ export default function Header() {
           {links.map(([to, l]) => <NavLink key={to} to={to} end={to === '/'} className={cls}>{l}</NavLink>)}
         </nav>
         <div className="flex items-center gap-2">
-          <button className="hidden h-10 items-center rounded-xl border border-line bg-card px-3 text-sm font-semibold hover:border-accent sm:flex" onClick={toggleLang} aria-label={t('nav.lang')}>{lang === 'ru' ? 'EN' : 'RU'}</button>
+          <button className="hidden h-10 items-center rounded-xl border border-line bg-card px-3 text-sm font-semibold hover:border-accent sm:flex" onClick={toggleLang} aria-label={t('nav.lang')} title={t('nav.lang')}>{lang === 'ru' ? 'RU' : 'EN'}</button>
           <button className={ib} onClick={toggle} aria-label={t('nav.theme')}>
             <Icon d={dark ? 'M12 3v2m0 14v2M5 12H3m18 0h-2M6.3 6.3 5 5m14 14-1.3-1.3M6.3 17.7 5 19M19 5l-1.3 1.3M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8' : 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z'} />
           </button>
