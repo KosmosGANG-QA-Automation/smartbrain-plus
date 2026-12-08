@@ -10,10 +10,8 @@ export default function SectionCard({ s, size = 'md' }) {
   const count = s.id === 'packs' ? catalog.products.filter(p => p.type === 'pack').length : catalog.products.filter(p => p.category === s.id).length;
   return (
     <Link to={s.to} className="card group relative flex h-full flex-col overflow-hidden transition-all duration-200 hover:-translate-y-1 hover:border-accent/60 hover:shadow-2xl hover:shadow-accent/10">
-      <div className="relative grid place-items-center overflow-hidden bg-[#0b0f1d] py-4">
-        <div aria-hidden className="absolute inset-0 opacity-70" style={{ background: 'radial-gradient(60% 70% at 50% 45%, color-mix(in srgb, var(--accent) 35%, transparent), transparent 70%)' }} />
-        <img src={s.img} alt="" loading="lazy" className={`relative object-cover transition-transform duration-300 group-hover:scale-105 ${size === 'lg' ? 'h-52 w-52' : 'h-44 w-44'}`}
-          style={{ WebkitMaskImage: 'radial-gradient(circle at center, #000 58%, transparent 74%)', maskImage: 'radial-gradient(circle at center, #000 58%, transparent 74%)' }} />
+      <div className="relative aspect-[4/3] overflow-hidden bg-[#0b0f1d]">
+        <img src={s.img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
       </div>
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <h3 className="font-display text-xl font-bold">{name}</h3>

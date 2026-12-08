@@ -9,7 +9,12 @@ import Faq from '../components/Faq.jsx';
 import SectionCard from '../components/SectionCard.jsx';
 import { SECTIONS } from '../data/sections.js';
 import { Ico } from '../components/coverArt.jsx';
-import catPdf from '../assets/icons/cat-pdf.jpg';
+import getFile from '../assets/icons/get-file.jpg';
+import getBolt from '../assets/icons/get-bolt.jpg';
+import getReceipt from '../assets/icons/get-receipt.jpg';
+import getInfinity from '../assets/icons/get-infinity.jpg';
+const GET_IMG = { file: getFile, bolt: getBolt, receipt: getReceipt, infinity: getInfinity };
+const Hl = ({ children }) => <span className="bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent">{children}</span>;
 
 
 export default function Home() {
@@ -80,7 +85,7 @@ export default function Home() {
       </section>
 
       <section className="container-x mt-24">
-        <h2 className="mb-8 text-center font-display text-3xl font-extrabold">{t('why.title')}</h2>
+        <h2 className="mb-8 text-center font-display text-3xl font-extrabold">{lang === 'ru' ? <>Почему <Hl>«Умный мозг Плюс»</Hl></> : <>Why <Hl>Smart Brain Plus</Hl></>}</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[1, 2, 3, 4].map(n => <Reveal key={n} delay={n * .04} className="card p-5"><h3 className="font-display font-bold">{t(`why.${n}t`)}</h3><p className="mt-2 text-sm text-muted">{t(`why.${n}d`)}</p></Reveal>)}
         </div>
@@ -88,9 +93,13 @@ export default function Home() {
 
 
       <section className="container-x mt-24">
-        <h2 className="mb-8 text-center font-display text-3xl font-extrabold">{t('get.title')}</h2>
+        <h2 className="mb-8 text-center font-display text-3xl font-extrabold">{lang === 'ru' ? <>Что вы <Hl>получаете</Hl></> : <>What you <Hl>get</Hl></>}</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[['file', 1], ['bolt', 2], ['receipt', 3], ['infinity', 4]].map(([e, n]) => <Reveal key={n} delay={n * .04} className="card p-5">{e === 'file' ? <img src={catPdf} alt="" loading="lazy" className="mb-3 h-16 w-16 rounded-xl object-cover ring-1 ring-line" /> : <div className="mb-3 grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-accent to-accent2 text-accent-fg shadow-lg shadow-accent/25"><Ico name={e} className="h-6 w-6" /></div>}<h3 className="font-display font-bold">{t(`get.${n}t`)}</h3><p className="mt-2 text-sm text-muted">{t(`get.${n}d`)}</p></Reveal>)}
+          {['file', 'bolt', 'receipt', 'infinity'].map((e, i) => { const n = i + 1; return (
+            <Reveal key={e} delay={n * .05} className="card group overflow-hidden text-center">
+              <div className="bg-[#0f1424]"><img src={GET_IMG[e]} alt="" loading="lazy" className="aspect-[273/230] w-full object-cover object-top transition-transform duration-500 group-hover:scale-105" /></div>
+              <div className="px-5 pb-6 pt-4"><h3 className="font-display text-lg font-bold">{t(`get.${n}t`)}</h3><p className="mt-2 text-sm leading-relaxed text-muted">{t(`get.${n}d`)}</p></div>
+            </Reveal>); })}
         </div>
       </section>
 
@@ -104,7 +113,7 @@ export default function Home() {
       </section>
 
       <Reviews />
-      <section className="container-x mt-24"><h2 className="mb-8 text-center font-display text-3xl font-extrabold">{t('faq.title')}</h2><Faq /></section>
+      <section className="container-x mt-24"><h2 className="mb-8 text-center font-display text-3xl font-extrabold">{t('faq.title')}</h2><Faq limit={5} /><div className="mt-6 text-center"><Link to="/faq" className="btn btn-ghost">{t('faq.all')} →</Link></div></section>
     </>
   );
 }
