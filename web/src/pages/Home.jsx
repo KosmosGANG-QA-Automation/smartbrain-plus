@@ -108,7 +108,7 @@ export default function Home() {
       <section className="container-x mt-24">
         <Reveal className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-accent to-accent2 p-8 text-center text-accent-fg sm:p-12">
           <div aria-hidden className="pointer-events-none absolute -left-10 -top-10 h-48 w-48 rounded-full bg-white/20 blur-3xl" />
-          <h2 className="relative mx-auto max-w-2xl font-display text-2xl font-extrabold sm:text-4xl"><Ico name="gift" className="mr-2 inline h-8 w-8 -translate-y-0.5" />{t('cta.title')}</h2>
+          <h2 className="relative mx-auto max-w-2xl font-display text-2xl font-extrabold sm:text-4xl">🎁 {t('cta.title')}</h2>
           <p className="relative mx-auto mt-3 max-w-xl opacity-90">{t('cta.sub')}</p>
           <Link to="/catalog?type=pack" className="btn relative mt-7 bg-white !text-slate-900 shadow-xl">{t('cta.btn')} →</Link>
         </Reveal>
