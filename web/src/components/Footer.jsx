@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import catalog from '../data/catalog.json';
 import { useI18n } from '../lib/i18n.jsx';
 import { Logo } from './Header.jsx';
+import { onMailClick } from '../lib/mail.js';
 import { CONTACT } from '../data/site.js';
 
 export default function Footer() {
@@ -21,7 +22,7 @@ export default function Footer() {
           <ul className="space-y-2 text-sm text-muted">
             <li><Link className="hover:text-accent" to="/offer">{t('f.offer')}</Link></li>
             <li><Link className="hover:text-accent" to="/privacy">{t('f.privacy')}</Link></li>
-            <li><a className="hover:text-accent" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+            <li><a className="hover:text-accent" href={`mailto:${CONTACT.email}`} onClick={onMailClick(CONTACT.email)}>{CONTACT.email}</a></li>
             <li><a className="hover:text-accent" href={CONTACT.telegram} target="_blank" rel="noreferrer">Telegram</a></li>
           </ul>
         </div>

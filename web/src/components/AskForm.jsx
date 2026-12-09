@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { useI18n } from '../lib/i18n.jsx';
 import { api } from '../lib/api.js';
 import { CONTACT } from '../data/site.js';
+import { openMail } from '../lib/mail.js';
 
 const T = {
   ru: { title: 'Не нашли свой вопрос?', sub: 'Напишите нам — ответим на вашу почту, обычно в течение дня.', name: 'Ваше имя', email: 'Ваша почта', msg: 'Ваш вопрос', send: 'Отправить вопрос', sending: 'Отправляем…', ok: 'Спасибо! Вопрос отправлен — ответ придёт на вашу почту.', bad: 'Проверьте имя, почту и текст вопроса.', attach: 'Прикрепить файл', attachHint: 'Скриншот или файл — до 3 шт., по 3 МБ', big: 'слишком большой файл (максимум 3 МБ)', many: 'Можно прикрепить не больше 3 файлов', mailNote: ' Вложения в этом режиме нужно приложить к письму вручную.', note: 'Отправляя вопрос, вы соглашаетесь с обработкой почты только для ответа.' },
@@ -30,8 +31,8 @@ export default function AskForm() {
     setSt('sending');
     try { await api('/api/contact', { ...f, files: await Promise.all(files.map(async a => ({ name: a.name, data: await toB64(a) }))) }); setSt('ok'); }
     catch (er) {
-      if (/Failed to fetch|NetworkError|Load failed/i.test(er.message) || /HTTP|404|50\d/.test(er.message)) {   // сервера нет (превью) — запасной путь через почтовую программу
-        window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Вопрос с сайта от ' + f.name)}&body=${encodeURIComponent(f.message + '\n\n— ' + f.name + ' <' + f.email + '>')}`; setSt('ok'); setMailOnly(files.length > 0);
+      if (/Failed to fetch|NetworkError|Load failed/i.test(er.message) || er.message === 'Ошибка запроса') {   // сервера нет (превью) — запасной путь через почту
+        openMail(CONTACT.email, 'Вопрос с сайта от ' + f.name, f.message + '\n\n— ' + f.name + ' <' + f.email + '>'); setSt('ok'); setMailOnly(files.length > 0);
       } else { setErr(er.message || x.bad); setSt('idle'); }
     }
   };

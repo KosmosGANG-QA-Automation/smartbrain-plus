@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useI18n } from '../lib/i18n.jsx';
 import { CONTACT } from '../data/site.js';
+import { onMailClick } from '../lib/mail.js';
 import AskForm from './AskForm.jsx';
 import Reveal from './Reveal.jsx';
 
@@ -41,8 +42,8 @@ const T = {
 
 export default function ContactPage() {
   const { lang } = useI18n(); const x = T[lang];
-  const Big = ({ href, ext, icon, title, desc, line }) => (
-    <a href={href} target={ext ? '_blank' : undefined} rel="noreferrer" className="card group relative flex flex-col gap-3 overflow-hidden p-6 transition-all hover:-translate-y-1 hover:border-accent/60 hover:shadow-xl hover:shadow-accent/10">
+  const Big = ({ href, ext, icon, title, desc, line, onClick }) => (
+    <a href={href} onClick={onClick} target={ext ? '_blank' : undefined} rel="noreferrer" className="card group relative flex flex-col gap-3 overflow-hidden p-6 transition-all hover:-translate-y-1 hover:border-accent/60 hover:shadow-xl hover:shadow-accent/10">
       <div aria-hidden className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-accent/15 blur-2xl" />
       <span className="relative grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-accent to-accent2 text-accent-fg shadow-lg shadow-accent/25">{icon}</span>
       <h3 className="relative font-display text-lg font-bold">{title}</h3>
@@ -54,7 +55,7 @@ export default function ContactPage() {
     <div>
       <p className="max-w-2xl text-lg leading-relaxed text-muted">{x.lead}</p>
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        <Reveal className="h-full"><Big href={`mailto:${CONTACT.email}`} icon={<MailI />} title={x.mail} desc={x.mailD} line={CONTACT.email} /></Reveal>
+        <Reveal className="h-full"><Big href={`mailto:${CONTACT.email}`} onClick={onMailClick(CONTACT.email)} icon={<MailI />} title={x.mail} desc={x.mailD} line={CONTACT.email} /></Reveal>
         <Reveal className="h-full" delay={.05}><Big href={CONTACT.telegram} ext icon={<TgI />} title={x.tg} desc={x.tgD} line="@SmartBrainPlus" /></Reveal>
       </div>
 
