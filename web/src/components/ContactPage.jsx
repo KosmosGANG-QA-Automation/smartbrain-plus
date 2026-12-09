@@ -47,7 +47,7 @@ export default function ContactPage() {
       <span className="relative grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-accent to-accent2 text-accent-fg shadow-lg shadow-accent/25">{icon}</span>
       <h3 className="relative font-display text-lg font-bold">{title}</h3>
       <p className="relative text-sm leading-relaxed text-muted">{desc}</p>
-      <div className="relative mt-auto flex items-center justify-between gap-3 pt-2"><span className="break-all font-semibold text-accent">{line}</span><span className="text-sm font-semibold transition-transform group-hover:translate-x-1">{x.open} →</span></div>
+      <div className="relative mt-auto flex flex-col items-start gap-2 pt-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3"><span className="whitespace-nowrap text-[15px] font-semibold text-accent sm:text-base">{line}</span><span className="whitespace-nowrap text-sm font-semibold transition-transform group-hover:translate-x-1">{x.open} →</span></div>
     </a>
   );
   return (
