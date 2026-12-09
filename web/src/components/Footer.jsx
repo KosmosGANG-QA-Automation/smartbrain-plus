@@ -3,7 +3,7 @@ import catalog from '../data/catalog.json';
 import { useI18n } from '../lib/i18n.jsx';
 import { Logo } from './Header.jsx';
 import { onMailClick } from '../lib/mail.js';
-import { CONTACT } from '../data/site.js';
+import { CONTACT, SELLER } from '../data/site.js';
 
 export default function Footer() {
   const { t, lang } = useI18n();
@@ -29,6 +29,7 @@ export default function Footer() {
       </div>
       <div className="border-t border-line py-5 text-center text-xs text-muted">
         © {new Date().getFullYear()} Smart Brain Plus. {t('f.rights')} · {t('f.pay')}: СБП · SberPay · T-Pay · Visa/Mir
+        <div className="mt-1">{lang === 'ru' ? `Самозанятый ${SELLER.name}, ИНН ${SELLER.inn}` : `Self-employed: Maksim A. Kosov, INN ${SELLER.inn}`}</div>
       </div>
     </footer>
   );
