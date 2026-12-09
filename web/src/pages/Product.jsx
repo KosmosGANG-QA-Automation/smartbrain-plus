@@ -36,8 +36,8 @@ export default function Product() {
           <h1 className="mt-3 font-display text-3xl font-extrabold leading-tight sm:text-4xl">{p.title}</h1>
           <p className="mt-2 text-lg text-accent">{c.tagline}</p>
           <p className="mt-5 leading-relaxed text-muted">{c.desc}</p>
-          <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {facts.map(([k, v]) => <div key={k} className="card p-3"><dt className="text-xs text-muted">{k}</dt><dd className="mt-1 text-sm font-semibold">{v}</dd></div>)}
+          <dl className="mt-6 flex flex-wrap gap-2">
+            {facts.map(([k, v]) => <div key={k} className="inline-flex items-baseline gap-2 rounded-full border border-line bg-card px-3.5 py-1.5 text-sm"><dt className="text-xs text-muted">{k}</dt><dd className="font-semibold">{v}</dd></div>)}
           </dl>
           <h2 className="mt-10 font-display text-xl font-bold">{t('p.learn')}</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
