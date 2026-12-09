@@ -54,7 +54,7 @@ export default function AskForm() {
                 <button type="button" onClick={() => pick.current?.click()} className="inline-flex items-center gap-2 rounded-full border border-dashed border-line bg-bg px-4 py-2 text-sm font-medium text-muted transition hover:border-accent hover:text-accent">
                   <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m21.4 11.1-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8" /></svg>{x.attach}
                 </button>
-                <span className="ml-3 text-xs text-muted">{x.attachHint}</span>
+                <span className="mt-2 block whitespace-nowrap text-xs text-muted sm:ml-3 sm:mt-0 sm:inline">{x.attachHint}</span>
                 {files.length > 0 && <ul className="mt-3 flex flex-wrap gap-2">{files.map((a, i) => (
                   <li key={a.name + i} className="flex items-center gap-2 rounded-xl border border-line bg-bg py-1.5 pl-1.5 pr-2 text-xs">
                     {a.type.startsWith('image/') ? <img src={URL.createObjectURL(a)} alt="" className="h-8 w-8 rounded-lg object-cover" /> : <span className="grid h-8 w-8 place-items-center rounded-lg bg-accent/15 text-[10px] font-bold text-accent">{(a.name.split('.').pop() || 'FILE').slice(0, 4).toUpperCase()}</span>}
