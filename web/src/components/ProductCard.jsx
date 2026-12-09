@@ -7,7 +7,7 @@ import packs from '../data/packContents.json';
 export default function ProductCard({ p }) {
   const { t, L, money } = useI18n(); const cart = useCart(); const inCart = cart.has(p.id); const c = L(p);
   return (
-    <article className="card group flex flex-col overflow-hidden transition-transform duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5">
+    <article className="card group flex h-full flex-col overflow-hidden transition-transform duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5">
       <Link to={`/course/${p.id}`} className="block">
         <Cover p={p} className="aspect-[4/3]" />
       </Link>

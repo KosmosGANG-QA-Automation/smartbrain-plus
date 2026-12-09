@@ -47,7 +47,7 @@ export default function Home() {
 
       <section className="container-x mt-8">
         <Reveal className="mb-8 text-center"><h2 className="font-display text-3xl font-extrabold">{t('home.cats')}</h2><p className="mt-2 text-muted">{t('home.catsSub')}</p></Reveal>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{SECTIONS.map((s, i) => <Reveal key={s.id} delay={(i % 3) * .05}><SectionCard s={s} /></Reveal>)}</div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{SECTIONS.map((s, i) => <Reveal className="h-full" key={s.id} delay={(i % 3) * .05}><SectionCard s={s} /></Reveal>)}</div>
       </section>
 
       <section className="container-x mt-24">
@@ -56,7 +56,7 @@ export default function Home() {
           <Link to="/catalog" className="btn btn-ghost">{t('home.all')} →</Link>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {packList.map((p, i) => <Reveal key={p.id} delay={(i % 3) * .05}><ProductCard p={p} /></Reveal>)}
+          {packList.map((p, i) => <Reveal className="h-full" key={p.id} delay={(i % 3) * .05}><ProductCard p={p} /></Reveal>)}
         </div>
       </section>
 
@@ -67,7 +67,7 @@ export default function Home() {
           <Link to="/catalog?type=single" className="btn btn-ghost">{t('home.all')} →</Link>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {catalog.products.filter(p => p.type === 'single').slice(0, 8).map((p, i) => <Reveal key={p.id} delay={(i % 4) * .05}><ProductCard p={p} /></Reveal>)}
+          {catalog.products.filter(p => p.type === 'single').slice(0, 8).map((p, i) => <Reveal className="h-full" key={p.id} delay={(i % 4) * .05}><ProductCard p={p} /></Reveal>)}
         </div>
       </section>
 

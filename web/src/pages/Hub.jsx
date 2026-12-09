@@ -13,7 +13,7 @@ export default function Hub() {
         <p className="mt-4 text-muted sm:text-lg">{t('hub.sub')}</p>
       </Reveal>
       <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {SECTIONS.map((s, i) => <Reveal key={s.id} delay={(i % 3) * .05}><SectionCard s={s} /></Reveal>)}
+        {SECTIONS.map((s, i) => <Reveal className="h-full" key={s.id} delay={(i % 3) * .05}><SectionCard s={s} /></Reveal>)}
       </div>
       <div className="mt-10 text-center"><Link to="/catalog" className="btn btn-ghost">{t('hub.all')} →</Link></div>
     </div>
