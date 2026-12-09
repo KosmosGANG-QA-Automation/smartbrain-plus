@@ -22,9 +22,9 @@ export default function Catalog() {
       <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{section ? section[lang] : type === 'pack' ? t('cat.type.pack') : t('cat.title')}</h1>
       <p className="mt-2 text-muted">{section ? (lang === 'ru' ? section.ruDesc : section.enDesc) : t('cat.sub')}</p>
       <div className="card mt-8 space-y-4 p-4">
-        <div className="flex flex-col gap-3 sm:flex-row">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <input className="input sm:max-w-sm" type="search" placeholder={t('cat.search')} value={q} onChange={e => set('q', e.target.value, '')} aria-label={t('cat.search')} />
-          <select className="input sm:ml-auto sm:max-w-[220px]" value={sort} onChange={e => set('sort', e.target.value, 'pop')} aria-label={t('cat.sort')}>
+          <select className="input !w-auto !rounded-full !py-1.5 !pl-4 !pr-2 text-sm font-medium sm:ml-auto" value={sort} onChange={e => set('sort', e.target.value, 'pop')} aria-label={t('cat.sort')}>
             <option value="pop">{t('cat.sort.pop')}</option><option value="asc">{t('cat.sort.asc')}</option><option value="desc">{t('cat.sort.desc')}</option>
           </select>
         </div>
