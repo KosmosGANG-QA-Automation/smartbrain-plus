@@ -28,11 +28,16 @@ export default function Catalog() {
             <option value="pop">{t('cat.sort.pop')}</option><option value="asc">{t('cat.sort.asc')}</option><option value="desc">{t('cat.sort.desc')}</option>
           </select>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Chip active={cat === 'all'} onClick={() => set('cat', 'all', 'all')}>{t('cat.all')}</Chip>
-          {catalog.categories.map(c => <Chip key={c.id} active={cat === c.id} onClick={() => set('cat', c.id)}>{c[lang]}</Chip>)}
-          <span className="mx-1 hidden w-px bg-line sm:block" />
-          {['all', 'pack', 'single'].map(v => <Chip key={v} active={type === v} onClick={() => set('type', v, 'all')}>{t(`cat.type.${v}`)}</Chip>)}
+        <div className="grid items-start gap-x-4 gap-y-3 border-t border-line pt-4 sm:grid-cols-[88px_1fr]">
+          <span className="pt-1.5 text-xs font-semibold uppercase tracking-wider text-muted">{lang === 'ru' ? 'Раздел' : 'Section'}</span>
+          <div className="flex flex-wrap gap-2">
+            <Chip active={cat === 'all'} onClick={() => set('cat', 'all', 'all')}>{t('cat.all')}</Chip>
+            {catalog.categories.map(c => <Chip key={c.id} active={cat === c.id} onClick={() => set('cat', c.id)}>{c[lang]}</Chip>)}
+          </div>
+          <span className="pt-1.5 text-xs font-semibold uppercase tracking-wider text-muted">{t('cat.type')}</span>
+          <div className="inline-flex w-fit rounded-full border border-line bg-bg p-1">
+            {['all', 'pack', 'single'].map(v => <button key={v} aria-pressed={type === v} onClick={() => set('type', v, 'all')} className="rounded-full px-4 py-1.5 text-sm font-medium text-muted transition-all hover:text-fg aria-pressed:bg-accent aria-pressed:text-accent-fg aria-pressed:shadow-md aria-pressed:shadow-accent/25">{t(`cat.type.${v}`)}</button>)}
+          </div>
         </div>
       </div>
       <p className="mt-6 text-sm text-muted">{t('cat.found')}: {list.length}</p>
