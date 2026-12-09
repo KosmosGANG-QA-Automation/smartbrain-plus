@@ -85,7 +85,7 @@ export default function Home() {
       </section>
 
       <section className="container-x mt-24">
-        <h2 className="mb-8 text-center font-display text-3xl font-extrabold">{lang === 'ru' ? <>Почему <Hl>«Умный мозг Плюс»</Hl></> : <>Why <Hl>Smart Brain Plus</Hl></>}</h2>
+        <h2 className="mb-8 text-center font-display text-3xl font-extrabold">{lang === 'ru' ? <>Почему <Hl>«Smart Brain Plus»</Hl></> : <>Why <Hl>Smart Brain Plus</Hl></>}</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[1, 2, 3, 4].map(n => <Reveal key={n} delay={n * .04} className="card p-5"><h3 className="font-display font-bold">{t(`why.${n}t`)}</h3><p className="mt-2 text-sm text-muted">{t(`why.${n}d`)}</p></Reveal>)}
         </div>

@@ -27,7 +27,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-line py-5 text-center text-xs text-muted">
-        © {new Date().getFullYear()} Умный мозг Плюс. {t('f.rights')} · {t('f.pay')}: СБП · SberPay · T-Pay · Visa/Mir
+        © {new Date().getFullYear()} Smart Brain Plus. {t('f.rights')} · {t('f.pay')}: СБП · SberPay · T-Pay · Visa/Mir
       </div>
     </footer>
   );
