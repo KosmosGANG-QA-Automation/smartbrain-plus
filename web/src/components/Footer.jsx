@@ -23,7 +23,7 @@ export default function Footer() {
             <li><Link className="hover:text-accent" to="/offer">{t('f.offer')}</Link></li>
             <li><Link className="hover:text-accent" to="/privacy">{t('f.privacy')}</Link></li>
             <li><a className="hover:text-accent" href={`mailto:${CONTACT.email}`} onClick={onMailClick(CONTACT.email)}>{CONTACT.email}</a></li>
-            <li><a className="hover:text-accent" href={CONTACT.telegram} target="_blank" rel="noreferrer">Telegram</a></li>
+            <li><a className="hover:text-accent" href={CONTACT.telegram} target="_blank" rel="noreferrer">Telegram @SmartBrainPlus</a></li>
           </ul>
         </div>
       </div>
