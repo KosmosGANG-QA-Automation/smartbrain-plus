@@ -97,7 +97,7 @@ export default function Home() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {['file', 'bolt', 'receipt', 'infinity'].map((e, i) => { const n = i + 1; return (
             <Reveal key={e} delay={n * .05} className="card group overflow-hidden text-center">
-              <div className="bg-[#0f1424]"><img src={GET_IMG[e]} alt="" loading="lazy" className="aspect-[273/230] w-full object-cover object-top transition-transform duration-500 group-hover:scale-105" /></div>
+              <div className="bg-[#0f1424]"><img src={GET_IMG[e]} alt="" loading="lazy" className="aspect-[273/286] w-full object-cover transition-transform duration-500 group-hover:scale-105" /></div>
               <div className="px-5 pb-6 pt-4"><h3 className="font-display text-lg font-bold">{t(`get.${n}t`)}</h3><p className="mt-2 text-sm leading-relaxed text-muted">{t(`get.${n}d`)}</p></div>
             </Reveal>); })}
         </div>
