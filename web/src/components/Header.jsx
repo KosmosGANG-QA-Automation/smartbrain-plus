@@ -5,9 +5,9 @@ import { useTheme } from '../lib/theme.jsx';
 import { useCart } from '../lib/cart.jsx';
 import { useAuth } from '../lib/auth.jsx';
 
-export const Logo = () => (
+export const Logo = ({ hideIconOnMobile }) => (
   <span className="flex items-center gap-2.5 font-display text-lg font-extrabold tracking-tight">
-    <img src={`${import.meta.env.BASE_URL}logo.png`} alt="" width="36" height="36" className="h-9 w-9 object-contain" />
+    <img src={`${import.meta.env.BASE_URL}logo.png`} alt="" width="36" height="36" className={`h-9 w-9 object-contain ${hideIconOnMobile ? "hidden md:block" : ""}`} />
     <span>Smart Brain <span className="gradient-text">Plus</span></span>
   </span>
 );
@@ -41,7 +41,7 @@ export default function Header() {
       {open && (
         <nav className="container-x flex flex-col gap-1 pb-4 md:hidden" onClick={() => setOpen(false)}>
           {[...links, ['/account', t('nav.account')]].map(([to, l]) => <NavLink key={to} to={to} end={to === '/'} className={cls}>{l}</NavLink>)}
-          <button className="rounded-lg px-3 py-2 text-left text-sm font-medium text-muted" onClick={toggleLang}>{t('nav.lang')}</button>
+          <button className="rounded-lg px-3 py-2 text-left text-sm font-medium text-muted" onClick={toggleLang}>{lang === 'ru' ? 'Язык: Русский' : 'Language: English'}</button>
         </nav>
       )}
     </header>
