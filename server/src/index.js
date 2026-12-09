@@ -132,6 +132,16 @@ const wrap = fn => (req, res, next) => Promise.resolve(fn(req, res, next)).catch
 
 app.get('/api/config', (_q, res) => res.json({ mode: MODE, googleClientId: env.GOOGLE_CLIENT_ID || null, promoPercent: PROMO_PERCENT }));
 
+// Вопрос из формы «Не нашли ответ?»: письмо владельцу, reply-to — почта посетителя
+app.post('/api/contact', limit(5, 60_000), (req, res) => {
+  const name = String(req.body.name || '').trim().slice(0, 80), email = normEmail(req.body.email), message = String(req.body.message || '').trim().slice(0, 3000);
+  if (!name || !validEmail(email) || message.length < 5) return res.status(400).json({ error: 'Проверьте имя, e-mail и текст вопроса' });
+  sendMail(process.env.OWNER_EMAIL || 'smartbrainplus1@gmail.com', 'Вопрос с сайта от ' + name, `От: ${name} <${email}>
+(ответить на: ${email})
+
+${message}`);
+});
+
 app.post('/api/promo/validate', limit(20, 60_000), (req, res) => {
   const email = normEmail(req.body.email); const p = price(req.body.items || [], req.body.code, email);
   res.json({ percent: p.promo.percent, discount: p.discount, total: p.total });

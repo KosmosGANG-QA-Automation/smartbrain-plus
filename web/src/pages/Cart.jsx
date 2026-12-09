@@ -14,9 +14,9 @@ export default function Cart() {
         <ul className="space-y-3">
           {cart.items.map(p => (
             <li key={p.id} className="card flex items-center gap-4 p-3">
-              <Link to={`/course/${p.id}`}><Cover p={p} className="h-20 w-24 shrink-0 rounded-xl" /></Link>
+              <Link to={`/course/${p.id}`} className="block shrink-0"><Cover p={p} compact className="h-20 w-24 shrink-0 rounded-xl" /></Link>
               <div className="min-w-0 flex-1"><Link to={`/course/${p.id}`} className="line-clamp-2 font-display font-bold hover:text-accent">{p.title}</Link><div className="mt-1 text-sm font-semibold">{money(p.priceRub)}</div></div>
-              <button className="rounded-lg px-3 py-2 text-sm text-muted hover:text-red-500" onClick={() => cart.remove(p.id)}>{t('cart.remove')}</button>
+              <button className="rounded-full border border-line bg-bg2 px-4 py-2 text-sm font-medium text-muted transition-colors hover:border-red-400/50 hover:bg-red-500/10 hover:text-red-500" onClick={() => cart.remove(p.id)}>{t('cart.remove')}</button>
             </li>))}
         </ul>
         <aside className="card h-fit p-5 lg:sticky lg:top-24">

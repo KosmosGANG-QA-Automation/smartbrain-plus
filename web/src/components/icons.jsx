@@ -16,4 +16,11 @@ const Java = props => (
     <path d="M8 9.6c-1.4-1.4 1.4-2.2 0-4M12 9.6c-1.4-1.4 1.4-2.2 0-4" />
   </svg>
 );
-export const ICONS = { csharp: CSharp, cpp: fromSi(P.cpp), python: fromSi(P.python), java: Java, swift: fromSi(P.swift), kotlin: fromSi(P.kotlin) };
+import python from '../assets/logos/python.png';
+import kotlin from '../assets/logos/kotlin.png';
+import csharp from '../assets/logos/csharp.png';
+import swift from '../assets/logos/swift.png';
+import cpp from '../assets/logos/cpp.png';
+import java from '../assets/logos/java.png';
+const img = src => ({ className = '', ...r }) => <img src={src} alt="" className={className} draggable={false} {...r} />;
+export const ICONS = { csharp: img(csharp), cpp: img(cpp), python: img(python), java: img(java), swift: img(swift), kotlin: img(kotlin) };

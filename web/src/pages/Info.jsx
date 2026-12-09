@@ -1,5 +1,6 @@
 import { useI18n } from '../lib/i18n.jsx';
 import Faq from '../components/Faq.jsx';
+import AskForm from '../components/AskForm.jsx';
 import { CONTACT, SELLER } from '../data/site.js';
 
 const filled = v => v && !String(v).startsWith('[');
@@ -32,7 +33,7 @@ export default function Info({ page }) {
     <div className="container-x max-w-3xl py-12 sm:py-16">
       <h1 className="font-display text-3xl font-extrabold">{title}</h1>
       <div className="mt-8">
-        {page === 'faq' && <Faq />}
+        {page === 'faq' && <><Faq /><AskForm /></>}
         {page === 'offer' && <Offer />}
         {page === 'privacy' && <Privacy />}
         {page === 'contact' && (<>

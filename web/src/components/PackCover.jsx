@@ -26,12 +26,16 @@ const TAGS = {
 const dots = ['#ff5f57', '#febc2e', '#28c840'];
 const Chip = ({ children, className = '', style }) => <span style={style} className={`absolute rounded-full bg-white/20 px-2 py-0.5 text-[9px] font-semibold tracking-wide text-white shadow-sm ring-1 ring-white/35 backdrop-blur-sm sm:text-[10px] ${className}`}>{children}</span>;
 
-export default function PackCover({ p, className = '' }) {
+export default function PackCover({ p, className = '', compact }) {
   const h = p.hue; const n = packs[p.id]?.length; const tags = TAGS[p.id] || [];
   const Icon = ICONS[p.icon];
   const filled = !!p.icon;
   const win = { win: 'code', lines: CODE[p.icon] };
   const c1 = p.grad ? p.grad[0] : `hsl(${h} 80% 55%)`; const c2 = p.grad ? p.grad[1] : `hsl(${(h + 55) % 360} 75% 36%)`;
+  if (compact) {
+    const g1 = p.grad ? p.grad[0] : `hsl(${h} 80% 55%)`, g2 = p.grad ? p.grad[1] : `hsl(${(h + 55) % 360} 75% 36%)`;
+    return <div className={`relative grid place-items-center overflow-hidden ${className}`} aria-hidden="true" style={{ background: `linear-gradient(145deg, ${g1}, ${g2})` }}>{Icon && <Icon className="max-h-[62%] max-w-[62%] object-contain drop-shadow-md" />}<span className="absolute right-1 top-1 rounded-full bg-black/35 px-1.5 text-[9px] font-bold text-white">{n ? `${n} PDF` : 'PDF'}</span></div>;
+  }
   return (
     <div className={`relative overflow-hidden isolate ${className}`} aria-hidden="true"
       style={{ background: `radial-gradient(120% 90% at 0% 0%, ${c1}, transparent 60%), radial-gradient(100% 100% at 100% 100%, ${c2}, transparent 70%), linear-gradient(145deg, ${c1}, ${c2})`, '--cover-bg': c2 }}>
@@ -43,13 +47,9 @@ export default function PackCover({ p, className = '' }) {
       <div className="absolute -left-10 top-[38%] h-7 w-[150%] -rotate-[14deg] bg-gradient-to-r from-transparent via-white/15 to-transparent" />
       <div className="absolute -left-10 top-[58%] h-3 w-[150%] -rotate-[14deg] bg-gradient-to-r from-transparent via-white/10 to-transparent" />
       <i className="absolute left-[44%] top-[10%] h-1.5 w-1.5 rounded-full bg-white/70" /><i className="absolute left-[30%] top-[62%] h-1 w-1 rounded-full bg-white/60" /><i className="absolute right-[12%] top-[8%] h-1 w-1 rounded-full bg-white/60" />
-      {/* водяной знак */}
-      {Icon
-        ? <Icon className={`absolute -bottom-[20%] -right-[12%] h-[100%] w-auto -rotate-12 text-white ${filled ? 'opacity-[.12]' : 'opacity-[.15]'}`} />
-        : <span className="absolute -bottom-[12%] -right-[4%] font-display text-[9rem] font-extrabold leading-none text-white opacity-[.13]">{p.glyph}</span>}
       {/* окно с содержимым */}
       {win && (
-        <div className="absolute right-[6%] top-[20%] w-[70%] rotate-[3deg] overflow-hidden rounded-xl bg-black/40 shadow-2xl shadow-black/30 ring-1 ring-white/30 backdrop-blur-[3px]">
+        <div className="absolute inset-x-[7%] top-[24%] overflow-hidden rounded-xl bg-black/40 shadow-2xl shadow-black/30 ring-1 ring-white/30 backdrop-blur-[3px]">
           <div className="flex items-center gap-1 bg-white/10 px-2 py-1.5">{dots.map(c => <i key={c} className="h-1.5 w-1.5 rounded-full" style={{ background: c }} />)}<span className="ml-auto h-1 w-8 rounded-full bg-white/25" /></div>
           {win.win === 'code'
             ? <pre className="px-2.5 py-2 font-mono text-[9px] leading-[1.55] text-white/80 sm:text-[10px]">{win.lines.map(([k, r], i) => <div key={i} className="truncate"><span className="mr-2 select-none text-white/35">{i + 1}</span><span className="font-semibold text-white">{k}</span>{r}</div>)}</pre>
@@ -57,18 +57,15 @@ export default function PackCover({ p, className = '' }) {
         </div>
       )}
       {/* плавающие метки */}
-      {tags[0] && <Chip className="left-[5%] top-[24%] -rotate-6">{tags[0]}</Chip>}
-      {tags[1] && <Chip className="bottom-[26%] right-[7%] rotate-3">{tags[1]}</Chip>}
-      {tags[2] && <Chip className="bottom-[10%] right-[24%] -rotate-3">{tags[2]}</Chip>}
-      {tags[3] && <Chip className="left-[48%] top-[5%] -rotate-3">{tags[3]}</Chip>}
       <div className="absolute inset-0 flex flex-col justify-between p-4 text-white">
         <div className="flex items-start justify-between gap-2">
           <span className="text-[10px] font-semibold uppercase tracking-[.2em] opacity-85">Smart Brain+</span>
           <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-bold ring-1 ring-white/30 backdrop-blur-sm">{n ? `${n} PDF` : 'PDF'}</span>
         </div>
         {Icon
-          ? <Icon className={`self-start drop-shadow-lg ${filled ? 'h-[34%] max-h-24 w-auto' : 'h-[36%] max-h-24 w-auto rounded-2xl bg-white/15 p-2.5 ring-1 ring-white/35 backdrop-blur-sm'}`} />
+          ? <Icon className={`self-start drop-shadow-lg ${filled ? 'h-[32%] max-h-[4.5rem] w-auto' : 'h-[36%] max-h-24 w-auto rounded-2xl bg-white/15 p-2.5 ring-1 ring-white/35 backdrop-blur-sm'}`} />
           : <span className="font-display text-5xl font-extrabold leading-none drop-shadow-sm sm:text-6xl">{p.glyph}</span>}
+        <div className="pointer-events-none absolute inset-x-4 bottom-4 flex flex-wrap justify-end gap-1.5">{tags.slice(0, 3).map(x => <span key={x} className="rounded-full bg-white/20 px-2 py-0.5 text-[9px] font-semibold tracking-wide text-white ring-1 ring-white/35 backdrop-blur-sm">{x}</span>)}</div>
       </div>
     </div>
   );
