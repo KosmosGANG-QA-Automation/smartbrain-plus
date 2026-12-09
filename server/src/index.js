@@ -116,7 +116,8 @@ function markPaid(orderId) {                        // идемпотентно
 // ---------- Приложение ----------
 const app = express();
 app.disable('x-powered-by');
-app.use(express.json({ limit: '50kb' }));
+const jsonSmall = express.json({ limit: '50kb' });
+app.use((q, r, n) => (q.path === '/api/contact' ? n() : jsonSmall(q, r, n)));
 app.use((req, res, next) => {
   res.set({ 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin' });
   if (env.CORS_ORIGIN) { res.set({ 'Access-Control-Allow-Origin': env.CORS_ORIGIN, 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Allow-Credentials': 'true' }); if (req.method === 'OPTIONS') return res.sendStatus(204); }
@@ -133,13 +134,19 @@ const wrap = fn => (req, res, next) => Promise.resolve(fn(req, res, next)).catch
 app.get('/api/config', (_q, res) => res.json({ mode: MODE, googleClientId: env.GOOGLE_CLIENT_ID || null, promoPercent: PROMO_PERCENT }));
 
 // Вопрос из формы «Не нашли ответ?»: письмо владельцу, reply-to — почта посетителя
-app.post('/api/contact', limit(5, 60_000), (req, res) => {
+const ATTACH_OK = /.(png|jpe?g|webp|gif|pdf|txt|zip|docx?)$/i;
+app.post('/api/contact', limit(5, 60_000), express.json({ limit: '14mb' }), (req, res) => {
   const name = String(req.body.name || '').trim().slice(0, 80), email = normEmail(req.body.email), message = String(req.body.message || '').trim().slice(0, 3000);
   if (!name || !validEmail(email) || message.length < 5) return res.status(400).json({ error: 'Проверьте имя, e-mail и текст вопроса' });
-  sendMail(process.env.OWNER_EMAIL || 'smartbrainplus1@gmail.com', 'Вопрос с сайта от ' + name, `От: ${name} <${email}>
-(ответить на: ${email})
-
-${message}`);
+  const saved = [];
+  for (const f of Array.isArray(req.body.files) ? req.body.files.slice(0, 3) : []) {
+    const fname = path.basename(String(f.name || 'file')).replace(/[^w.-а-яА-ЯёЁ ]/g, '_').slice(0, 80); const buf = Buffer.from(String(f.data || ''), 'base64');
+    if (!ATTACH_OK.test(fname) || !buf.length || buf.length > 3 * 1024 * 1024) return res.status(400).json({ error: 'Файл "' + fname + '" не подходит: допустимы изображения, PDF, txt, zip, doc до 3 МБ' });
+    const dir = path.join(ROOT, 'data', 'uploads'); fs.mkdirSync(dir, { recursive: true }); const fp = path.join(dir, rid(4) + '-' + fname); fs.writeFileSync(fp, buf); saved.push(fp);
+  }
+  const tail = saved.length ? '\n\nВложения (' + saved.length + '):\n' + saved.join('\n') : '';
+  sendMail(process.env.OWNER_EMAIL || 'smartbrainplus1@gmail.com', 'Вопрос с сайта от ' + name, 'От: ' + name + ' <' + email + '>\n(ответить на: ' + email + ')\n\n' + message + tail);
+  res.json({ ok: true });
 });
 
 app.post('/api/promo/validate', limit(20, 60_000), (req, res) => {
