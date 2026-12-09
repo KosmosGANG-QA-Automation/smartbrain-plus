@@ -21,7 +21,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur-md">
       <div className="container-x flex h-16 items-center justify-between gap-3">
-        <Link to="/" aria-label="Умный мозг Плюс"><Logo /></Link>
+        <Link to="/" aria-label="Умный мозг Плюс" onClick={() => { if (pathname === "/") window.scrollTo({ top: 0, behavior: "smooth" }); setOpen(false); }}><Logo /></Link>
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
           {links.map(([to, l]) => <NavLink key={to} to={to} end={to === '/'} className={o => cls({ isActive: o.isActive || (to === '/courses' && inCourses) })}>{l}</NavLink>)}
         </nav>
