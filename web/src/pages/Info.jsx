@@ -1,6 +1,7 @@
 import { useI18n } from '../lib/i18n.jsx';
 import Faq from '../components/Faq.jsx';
 import AskForm from '../components/AskForm.jsx';
+import ContactPage from '../components/ContactPage.jsx';
 import { CONTACT, SELLER } from '../data/site.js';
 
 const filled = v => v && !String(v).startsWith('[');
@@ -36,12 +37,7 @@ export default function Info({ page }) {
         {page === 'faq' && <><Faq /><AskForm /></>}
         {page === 'offer' && <Offer />}
         {page === 'privacy' && <Privacy />}
-        {page === 'contact' && (<>
-          <p className="mb-6 text-muted">{t('contact.sub')}</p>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <a href={`mailto:${CONTACT.email}`} className="card p-5 transition-colors hover:border-accent"><div className="text-sm text-muted">{t('contact.mail')}</div><div className="mt-1 break-all font-display font-bold">{CONTACT.email}</div></a>
-            <a href={CONTACT.telegram} target="_blank" rel="noreferrer" className="card p-5 transition-colors hover:border-accent"><div className="text-sm text-muted">{t('contact.tg')}</div><div className="mt-1 font-display font-bold">@SmartBrainPlus</div></a>
-          </div></>)}
+        {page === 'contact' && <ContactPage />}
       </div>
     </div>
   );

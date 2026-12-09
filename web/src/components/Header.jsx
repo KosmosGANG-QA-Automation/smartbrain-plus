@@ -5,9 +5,9 @@ import { useTheme } from '../lib/theme.jsx';
 import { useCart } from '../lib/cart.jsx';
 import { useAuth } from '../lib/auth.jsx';
 
-export const Logo = ({ hideIconOnMobile }) => (
+export const Logo = ({ hideIcon }) => (
   <span className="flex items-center gap-2.5 font-display text-lg font-extrabold tracking-tight">
-    <img src={`${import.meta.env.BASE_URL}logo.png`} alt="" width="36" height="36" className={`h-9 w-9 object-contain ${hideIconOnMobile ? "hidden md:block" : ""}`} />
+    <img src={`${import.meta.env.BASE_URL}logo.png`} alt="" width="36" height="36" className={`h-9 w-9 object-contain ${hideIcon ? "hidden" : ""}`} />
     <span>Smart Brain <span className="gradient-text">Plus</span></span>
   </span>
 );
